@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <title>Review | MyTravel</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Times New Roman', Times, serif;
+        }
+        
+        :root {
+            --gold: #D4AF37;
+            --gold-light: #F4E4A6;
+            --gold-dark: #B8860B;
+            --platinum: #E5E4E2;
+            --onyx: #0A0A0A;
+            --carbon: #1A1A1A;
+            --light: #f8f9fa;
+            --white: #ffffff;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .wrapper {
+            background: var(--white);
+            padding: 2.5rem;
+            max-width: 600px;
+            width: 100%;
+            border-radius: 25px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        h3 {
+            text-align: center;
+            margin-bottom: 1.8rem;
+            color: #333;
+            font-size: 1.8rem;
+            font-weight: 600;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        h3:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: var(--gold);
+            border-radius: 3px;
+        }
+        
+        .rating {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 2rem;
+            gap: 10px;
+        }
+        
+        .rating i {
+            font-size: 3rem;
+            color: transparent;
+            -webkit-text-stroke: 2px var(--gold);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .rating i:hover {
+            color: var(--gold-light);
+            transform: scale(1.1);
+        }
+        
+        .rating i.bxs-star {
+            color: var(--gold);
+            -webkit-text-stroke: 2px var(--gold-dark);
+        }
+        
+        textarea {
+            width: 100%;
+            padding: 18px;
+            border-radius: 12px;
+            border: 2px solid #e1e5eb;
+            font-size: 1rem;
+            margin-bottom: 1.8rem;
+            resize: vertical;
+            transition: all 0.3s ease;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        textarea:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+        }
+        
+        textarea::placeholder {
+            color: #aaa;
+            font-style: italic;
+        }
+        
+        .btn-grp {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+        
+        button {
+            padding: 14px 32px;
+            border-radius: 10px;
+            border: none;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            min-width: 140px;
+        }
+        
+        .btn-submit {
+            background: var(--gold);
+            color: white;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+        }
+        
+        .btn-submit:hover {
+            background: var(--gold-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
+        }
+        
+        .btn-home {
+            background: var(--onyx);
+            color: var(--platinum);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-home:hover {
+            background: var(--carbon);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .message {
+            text-align: center;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+        }
+        
+        .success-message {
+            background: rgba(16, 185, 129, 0.1);
+            border-left: 4px solid #10b981;
+            color: #065f46;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .error-message {
+            background: rgba(239, 68, 68, 0.1);
+            border-left: 4px solid #ef4444;
+            color: #7f1d1d;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        @media (max-width: 600px) {
+            .wrapper {
+                padding: 1.8rem;
+                border-radius: 20px;
+            }
+            
+            h3 {
+                font-size: 1.5rem;
+            }
+            
+            .rating i {
+                font-size: 2.5rem;
+            }
+            
+            .btn-grp {
+                flex-direction: column;
+                gap: 12px;
+            }
+            
+            button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <h3>How Was Your Journey With Us?</h3>
+        
+        <div id="successMessage" class="message success-message">
+            <i class='bx bxs-check-circle'></i> Thank you for your feedback! Redirecting...
+        </div>
+        
+        <div id="errorMessage" class="message error-message">
+            <i class='bx bxs-error-circle'></i> Please select a rating before submitting.
+        </div>
+        
+        <form id="reviewForm">
+            <div class="rating">
+                <input type="hidden" name="rating" id="ratingInput" value="">
+                <i class='bx bx-star'></i>
+                <i class='bx bx-star'></i>
+                <i class='bx bx-star'></i>
+                <i class='bx bx-star'></i>
+                <i class='bx bx-star'></i>
+            </div>
+            <textarea name="opinion" id="opinion" cols="30" rows="5" placeholder="Your thoughts... (optional)"></textarea>
+            <div class="btn-grp">
+                <button type="submit" class="btn-submit">
+                    <i class='bx bxs-paper-plane'></i> Submit Review
+                </button>
+                <button type="button" class="btn-home" onclick="window.location.href='main.php'">
+                    <i class='bx bx-home'></i> Back to Home
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        // Get all star elements
+        const allStar = document.querySelectorAll('.rating i');
+        let currentRating = 0;
+
+        // Add click event to each star
+        allStar.forEach((star, clickedIndex) => {
+            star.addEventListener('click', () => {
+                currentRating = clickedIndex + 1;
+                
+                // Reset all stars to outline version
+                allStar.forEach(s => {
+                    s.classList.remove('bxs-star');
+                    s.classList.add('bx-star');
+                });
+                
+                // Fill stars up to the clicked one with solid gold
+                for(let i = 0; i <= clickedIndex; i++) {
+                    allStar[i].classList.remove('bx-star');
+                    allStar[i].classList.add('bxs-star');
+                }
+                
+                // Update hidden input value with rating (1-5)
+                document.getElementById('ratingInput').value = currentRating;
+                
+                // Hide error message if it was shown
+                document.getElementById('errorMessage').style.display = 'none';
+            });
+            
+            // Add hover effect
+            star.addEventListener('mouseover', () => {
+                const hoverIndex = Array.from(allStar).indexOf(star);
+                
+                allStar.forEach((s, i) => {
+                    s.style.color = i <= hoverIndex ? 'var(--gold-light)' : 'transparent';
+                });
+            });
+            
+            star.addEventListener('mouseout', () => {
+                allStar.forEach((s, i) => {
+                    s.style.color = i < currentRating ? 'var(--gold)' : 'transparent';
+                });
+            });
+        });
+
+        // Form submission handler
+        document.getElementById('reviewForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Check if rating is selected
+            if (currentRating === 0) {
+                document.getElementById('errorMessage').style.display = 'flex';
+                document.getElementById('successMessage').style.display = 'none';
+                return;
+            }
+            
+            // Show success message and hide error
+            document.getElementById('successMessage').style.display = 'flex';
+            document.getElementById('errorMessage').style.display = 'none';
+            
+            // Get form data
+            const formData = new FormData(this);
+            const opinion = document.getElementById('opinion').value;
+            
+            // Store data in localStorage to pass to feedback.php
+            localStorage.setItem('reviewRating', currentRating);
+            localStorage.setItem('reviewOpinion', opinion);
+            
+            // Disable submit button
+            const submitBtn = document.querySelector('.btn-submit');
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="bx bx-loader bx-spin"></i> Processing...';
+            
+            // Redirect to feedback.php after 2 seconds
+            setTimeout(() => {
+                window.location.href = 'feedback.php';
+            }, 2000);
+        });
+    </script>
+</body>
+</html>
